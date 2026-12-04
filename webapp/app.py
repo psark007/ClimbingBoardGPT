@@ -347,7 +347,7 @@ def _load_available_angles(path: Path) -> dict[str, list[int]]:
     """
     fallback = {
         "tb2": [20, 25, 30, 35, 40, 45, 50],
-        "kilter": [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70],
+        "kilter": [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55],
     }
     if not path.exists():
         return fallback

@@ -1,5 +1,10 @@
 data/*
+
+.venv/
+__pycache__/
+
 models/*
+
 images/*
 notebooks/*_executed.ipynb
 src/climbingboardgpt/__pycache__

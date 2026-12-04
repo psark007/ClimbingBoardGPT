@@ -8,16 +8,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
-  <link rel="stylesheet" href="/static/app.css?v=21" />
+  <link rel="stylesheet" href="/static/app.css?v=27" />
 </head>
 <body>
   <header class="site-header">
     <div>
-      <p class="eyebrow">ClimbingBoardGPT</p>
       <h1>Board-climbing route generation and grade prediction</h1>
       <p>Transformer demo for Tension Board 2 12x12 and Kilter Board Original 16x12 routes.</p>
     </div>
-    <div id="health" class="health">Loading…</div>
   </header>
 
   <main class="layout">
@@ -91,6 +89,7 @@
     </section>
 
     <!-- Right column: generated/predicted route result and SVG board overlay. -->
+    <div class="main-column">
     <section class="viewer" id="col-viewer">
       <div class="result-card">
         <div class="result-header">
@@ -116,9 +115,9 @@
       </div>
     </section>
 
-    <!-- Left column, row 2: info cards (below board on mobile, left column on desktop). -->
+    <!-- Explanatory sections stay directly under the board column. -->
     <section class="controls" id="col-info">
-      <div class="card explain">
+      <div class="card explain" id="controls-explain">
         <h2>What the controls mean</h2>
         <dl>
           <dt>Temperature</dt>
@@ -134,18 +133,19 @@
         </dl>
       </div>
 
-      <div class="card note" id="model-disclaimer-card">
-        <h2>Research demo caveat</h2>
-        <p>This is an experimental model demo. Generated climbs and predicted grades may be wrong, especially at rare grades or sparse board/angle combinations.</p>
-      </div>
-
-      <div class="card explain">
+      <div class="card explain" id="how-this-works-card">
         <h2>How this works</h2>
         <p>Routes are converted into tokens such as <code>&lt;BOARD_TB2&gt;</code>, <code>&lt;ANGLE_40&gt;</code>, and <code>&lt;TB2_p652_start&gt;</code>.</p>
         <p>The generator samples a token sequence. The grade predictor removes the grade token and estimates difficulty from the board, angle, and hold-role tokens.</p>
       </div>
 
-      <div class="card note">
+      <div class="card note" id="angle-scope-card">
+        <h2>Angle scope</h2>
+        <p>The physical boards can be used at steeper angles than this demo exposes. This model snapshot is intentionally restricted to the angle range used in training/evaluation: TB2 up to 50° and Kilter up to 55°.</p>
+        <p>The restriction avoids asking the models to extrapolate into sparse, noisier high-angle data where grades and route distributions are less reliable.</p>
+      </div>
+
+      <div class="card note" id="links-card">
         <h2>Links</h2>
         <ul class="link-list">
           <li><a href="https://pawelsarkowicz.xyz" target="_blank" rel="noreferrer">pawelsarkowicz.xyz</a></li>
@@ -159,17 +159,12 @@
         </ul>
       </div>
 
-      <div class="card note" id="angle-scope-card">
-        <h2>Angle scope</h2>
-        <p>The physical boards can be used at steeper angles than this demo exposes. This model snapshot is intentionally restricted to the angle range used in training/evaluation: TB2 up to 50° and Kilter up to 55°.</p>
-        <p>The restriction avoids asking the models to extrapolate into sparse, noisier high-angle data where grades and route distributions are less reliable.</p>
-      </div>
-
       <div class="card note" id="data-acknowledgement-card">
         <h2>Data acknowledgement</h2>
         <p>Board layouts, hold metadata, and route data are derived from Tension Board 2 and Kilter Board datasets. This project is unaffiliated with Tension Climbing or Kilter. The route generator is inspired by Andrej Karpathy's <a href="https://github.com/karpathy/nanoGPT" target="_blank" rel="noreferrer">nanoGPT</a>.</p>
       </div>
     </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -179,6 +174,6 @@
     <a href="https://github.com/psark007/ClimbingBoardGPT/blob/main/LICENSE" target="_blank" rel="noreferrer">License</a>
   </footer>
 
-  <script src="/static/app.js?v=17"></script>
+  <script src="/static/app.js?v=19"></script>
 </body>
 </html>

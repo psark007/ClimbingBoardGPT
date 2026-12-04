@@ -715,10 +715,6 @@ async function init() {
   $("generate-btn").dataset.label = "Generate";
   $("predict-btn").dataset.label = "Predict pasted / clicked climb";
 
-  const health = await fetchJson("/api/health");
-  $("health").textContent =
-    `device=${health.device} | generator=${health.generator_loaded ? "loaded" : "missing"} | grade=${health.grade_predictor_loaded ? "loaded" : "missing"}`;
-
   state.boards = await fetchJson("/api/boards");
   syncBoardSelectors("tb2");
   syncAngleSelectors(40);
@@ -764,8 +760,6 @@ async function init() {
 }
 
 init().catch((err) => {
-  const health = $("health");
-  if (health) health.textContent = `Error: ${err.message}`;
   showWarnings([`Initialization error: ${err.message}`]);
   console.error(err);
 });
